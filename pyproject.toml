@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "keylineage"
+version = "0.1.0"
+description = "Scope a leaked AWS access key by following credential lineage through CloudTrail."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "keylineage contributors" }]
+keywords = ["incident-response", "aws", "cloudtrail", "cloud-forensics", "iam"]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "hypothesis>=6.100"]
+
+[project.scripts]
+keylineage = "keylineage.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/keylineage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = [".tmp", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
